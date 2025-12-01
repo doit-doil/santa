@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>놓친 단서</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #05060a;
+      color: #f5f5f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+        "Noto Sans KR", system-ui, sans-serif;
+    }
+
+    .container {
+      max-width: 900px;
+      padding: 32px 24px;
+      border-radius: 24px;
+      background: rgba(15, 16, 24, 0.95);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
+      line-height: 1.7;
+      font-size: 18px;
+      white-space: pre-wrap; /* 줄바꿈 유지 */
+    }
+
+    #text {
+      font-family: "JetBrains Mono", "Fira Mono", Menlo, monospace;
+      font-size: 17px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      margin-left: 2px;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    #image {
+      display: block;
+      margin: 28px auto 0;
+      max-width: 100%;
+      height: auto;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    #image.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="text"></div><span class="cursor"></span>
+    <img id="image" src="1.png" alt="image" />
+  </div>
+
+  <script>
+    const textElement = document.getElementById("text");
+    const imageElement = document.getElementById("image");
+
+    const fullText =
+      `"사건의 진상에 다다른 것 같다... \n 도일이는 우리의 생일 선물을 준비하기 위해 산타를 만났다. 그때 뭔가 잘못된 게 틀림없다. \n 그런데, 얘가 그런 거에 당할 성격인가...? \n \n \n 찝찝하다. \n 지금까지 나온 증거들 중 아직 사용하지 않은 게 있었나..?"\n 하는 텍스트가 한 글자씩 1초 간격으로 화면에 나오고 텍스트가 전부 끝나면 3초뒤에 개구리.png가 보이도록 웹사이트 코드를 짜줘`;
+
+    let index = 0;
+
+    // 이미지 처음엔 숨기기
+    imageElement.classList.remove("show");
+
+    const intervalId = setInterval(() => {
+      textElement.textContent += fullText.charAt(index);
+      index++;
+
+      if (index >= fullText.length) {
+        clearInterval(intervalId);
+
+        // 3초 후 이미지 등장
+        setTimeout(() => {
+          imageElement.classList.add("show");
+        }, 3000);
+      }
+    }, 100); // 1초에 한 글자
+
+  imageElement.addEventListener("click", () => {
+    window.location.href = "https://doit-doil.github.io/doilphone/";
+  });
+  </script>
+</body>
+</html>
